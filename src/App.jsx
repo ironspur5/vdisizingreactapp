@@ -1,4 +1,5 @@
 import React, {Component} from "react";
+import logo from './OracleLogov2.png';
 import "./App.css";
 import FormExampleFieldControl from "./Form";
 import data from "./config.json";
@@ -104,7 +105,7 @@ class App extends Component {
                             style={{width: '250px', height: 'auto'}}
                             //src='https://cloud.oracle.com/res/images/header/oracle-cloud-logo.png'
                             //src='https://www.stickpng.com/assets/images/584817d6cef1014c0b5e4999.png'
-                            src={require('./OracleLogov2.png')}
+                            src={logo}
                         />
                     </Header>
                 </div>
