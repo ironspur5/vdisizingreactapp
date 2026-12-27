@@ -1,16 +1,14 @@
-# base image
-FROM node:12.2.0-alpine
+FROM node:24-bookworm-slim AS builder
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts
+COPY index.html vite.config.mjs ./
+COPY src ./src
+COPY public ./public
+RUN npm run build && chmod -R a+rX build
 
-# set working directory
-WORKDIR /vdisizingreactapp
-
-# add /app/node_modules/.bin to $PATH
-ENV PATH /vdisizingreactapp/node_modules/.bin:$PATH
-
-# install and cache app dependencies
-COPY package.json /vdisizingreactapp/package.json
-RUN npm install --silent
-RUN npm install react-scripts@3.0.1 -g --silent
-
-# start app
-CMD ["npm", "start"]
+FROM caddy:2-alpine
+COPY --from=builder /app/build /srv
+COPY --chmod=644 Caddyfile /etc/caddy/Caddyfile
+USER 65534:65534
+EXPOSE 8082
